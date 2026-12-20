@@ -16,6 +16,7 @@ const routes = [
 
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   delete window.gtag
   vi.unstubAllGlobals()
   window.history.replaceState(null, '', '/')
@@ -101,14 +102,21 @@ it('marks unknown routes as not indexable', async () => {
 })
 
 it('shows service pricing and the in-home travel fees', () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2026-12-20T12:00:00+11:00'))
   window.history.pushState(null, '', '/services')
   const { container } = render(<App />)
 
   expect(screen.getByText(/^\$495/)).toBeTruthy()
+  expect(container.querySelectorAll('.service-price-promotional')).toHaveLength(3)
+  expect(screen.getByText(/Promotional prices start 25 December 2026/)).toBeTruthy()
+  expect(screen.getByText('Save $95')).toBeTruthy()
+  expect(screen.getByText('Save $45')).toBeTruthy()
+  expect(screen.getAllByText('Save $65')).toHaveLength(2)
   expect(screen.getByRole('img', {
     name: 'Hawk, Kelpie cross playing on his bed with a toy in his mouth, looking up at the camera',
   }).getAttribute('src')).toContain('PuppyServices-card')
-  expect(screen.getByText('$145 (1 x 90 minute session)')).toBeTruthy()
+  expect(screen.getByText('$145')).toBeTruthy()
   expect(screen.getByRole('heading', { name: 'In-home sessions & travel' })).toBeTruthy()
   expect(screen.getByText('Within 10 km')).toBeTruthy()
   expect(screen.getByText(/\$15 per appointment/)).toBeTruthy()
@@ -121,6 +129,36 @@ it('shows service pricing and the in-home travel fees', () => {
       `object-position: ${service.imagePosition ?? 'center'}`,
     )
   }
+})
+
+it('shows the dated promotional prices and year-round meet-and-greet during the offer', () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2027-01-15T12:00:00+11:00'))
+  window.history.pushState(null, '', '/services')
+  const { container } = render(<App />)
+
+  expect(screen.getByRole('heading', { name: 'Promotional prices are now available' })).toBeTruthy()
+  expect(screen.getByText(/25 December 2026 through 28 February 2027/)).toBeTruthy()
+  expect(container.querySelectorAll('.service-price-promotional')).toHaveLength(3)
+  expect(screen.getByText('Save $95')).toBeTruthy()
+  expect(screen.getByText('Save $45')).toBeTruthy()
+  expect(screen.getAllByText('Save $65')).toHaveLength(2)
+  expect(screen.getByRole('heading', { name: 'Free meet-and-greet' })).toBeTruthy()
+  expect(screen.getByText(/not required to access promotional prices/)).toBeTruthy()
+  expect(screen.getByRole('heading', { name: /Thrive - Advanced and Targeted Skills/ })).toBeTruthy()
+})
+
+it('returns to usual pricing after the promotional period and keeps the meet-and-greet', () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date('2027-03-01T00:00:00+11:00'))
+  window.history.pushState(null, '', '/services')
+  const { container } = render(<App />)
+
+  expect(screen.queryByRole('heading', { name: 'Promotional prices are now available' })).toBeNull()
+  expect(container.querySelectorAll('.service-price-promotional')).toHaveLength(0)
+  expect(screen.getByText(/^\$495/)).toBeTruthy()
+  expect(screen.getByText('$145 (1 x 90 minute session)')).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Free meet-and-greet' })).toBeTruthy()
 })
 
 it('hides services whose display flag is false', () => {

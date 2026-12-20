@@ -15,6 +15,7 @@ export type Service = {
   imageAlt: string
   imagePosition?: string
   cost: string
+  promotionalCost?: string
   category?: 'logistics'
   details: {
     description?: string[]
@@ -46,6 +47,7 @@ export const services = [
     imageAlt: 'Hawk, Kelpie cross playing on his bed with a toy in his mouth, looking up at the camera',
     imagePosition: '50% 50%',
     cost: '$495 (1 x 90 minute consultation + 3 x 45 minute follow up sessions)',
+    promotionalCost: '<span class="service-price-promo-line"><del>$495</del><strong>$400</strong><span class="service-price-saving">Save $95</span></span><span class="service-price-note">Promo price 25 Dec 2026–28 Feb 2027 · same 90-minute consultation + 3 × 45-minute follow-ups</span>',
     details: {
       description: ['Bringing home a puppy is exciting, overwhelming and full of new experiences. Adding four feet to the family, along with all the cuddles come challenges, adventures and plenty of little wins.', '<b>BEGIN</b> is designed for puppies aged 8–16 weeks, helping you understand your puppy, build confidence and lay the foundations for the life you want to share together.'],
       what: {
@@ -88,6 +90,7 @@ export const services = [
     imageAlt: 'Jet, 14year old Kelpie cross, looking up at the camera',
     imagePosition: '50% 50%',
     cost: '$145 (1 x 90 minute session)',
+    promotionalCost: '<span class="service-price-promo-line"><del>$145</del><strong>$100</strong><span class="service-price-saving">Save $45</span></span><span class="service-price-note">One-time, training-focused session · promo price 25 Dec 2026–28 Feb 2027</span>',
     details: {
       description: ['Whether you\'re welcoming an older dog into the family, navigating everyday challenges or simply unsure where to start, we\'ll talk about your goals, what life looks like for your family and what you\'d like to achieve with your dog.'],
       what: {
@@ -117,6 +120,7 @@ export const services = [
     imageAlt: 'Nina, Mixed breed dog calm at home',
     imagePosition: '50% 55%',
     cost: '$285 (3 x 60 minute sessions) | $465 (5 x 60 minute sessions)',
+    promotionalCost: '<span class="service-price-promo-options"><span class="service-price-promo-option"><span>3 × 60-minute sessions</span><span class="service-price-promo-line"><del>$285</del><strong>$220</strong><span class="service-price-saving">Save $65</span></span></span><span class="service-price-promo-option"><span>5 × 60-minute sessions</span><span class="service-price-promo-line"><del>$465</del><strong>$400</strong><span class="service-price-saving">Save $65</span></span></span><span class="service-price-note">Promo prices 25 Dec 2026–28 Feb 2027</span></span>',
     details: {
       description: ['From excitable greetings and jumping up to adolescent dogs with very strong opinions of their own, living with dogs can come with a few challenges.<br />GROW is about building the skills, habits and understanding that help your dog navigate everyday life — whether you\'re working through tricky behaviours, tackling the teenage rebellion or simply wanting a calmer, more connected life together.'],
       what: {
@@ -141,17 +145,17 @@ export const services = [
     }
   },
   {
-    id: 'thrive_everyday_skills',
+    id: 'thrive_advanced_skills',
     display: true,
-    title: 'Thrive - Every Day Skills',
-    subtitle:'Building skills for real life.',
+    title: 'Thrive - Advanced and Targeted Skills',
+    subtitle:'Advancing specific skills for real life.',
     imageUrl:
       thriveServicesImage,
     imageAlt: 'Riff, Rhodesian Ridgeback, on a boat in the water, calm with his human.',
     imagePosition: '50% 70%',
     cost: '$225 (3 x 60 minute sessions) | $350 (5 x 60 minute sessions)',
     details: {
-      description: ['From coming when called to walking nicely on lead, obedience skills can make everyday adventures safer, easier and more enjoyable.<br />THRIVE is about teaching your dog useful skills, building their understanding and helping you develop the confidence to guide them. We\'ll work at your dog\'s pace, focusing on what matters most to you and your life together.'],
+      description: ['From following a scent trail to running alongside you or tackling agility obstacles, advanced skills can turn everyday outings into purposeful, rewarding teamwork. THRIVE is about teaching your dog targeted skills, deepening their focus and helping you develop the confidence to guide them through bigger challenges. We\'ll work at your dog\'s pace, focusing on what matters most to you and your life together.'],
       what: {
         title: 'What we\'ll work on',
         content: 'Every dog and family is different, so we\'ll tailor our sessions to your goals.'
@@ -159,12 +163,10 @@ export const services = [
       how: {
         title: 'This might include:',
         list: [
-          '<b>Everyday cues</b> — sit, drop, stay and wait',
-          '<b>Recall</b> — building a stronger response when called',
-          '<b>Loose-lead walking</b> — making walks more enjoyable for both ends of the lead',
-          '<b>Walking skills</b> — developing lead handling, focus and engagement',
+          '<b>Scent work</b> — tracking and following scents, building focus and confidence.',
+          '<b>Running</b> — building endurance, focus and engagement while running alongside you.',
+          '<b>Agility</b> — learning to navigate obstacles, enriching the training experience.',
           '<b>Everyday safety skills</b>— practising useful skills to help navigate the world together',
-          '<b>Working around distractions</b> — gradually building your dog\'s ability to respond in different environments',
         ]
       }
     },
