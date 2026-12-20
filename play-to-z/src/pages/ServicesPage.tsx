@@ -1,7 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { services, type Service } from './services'
 import { trackAnalyticsEvent } from '../analytics'
+
+type PromotionStatus = 'upcoming' | 'active' | 'ended'
+
+const promotionStartsAt = Date.parse('2026-12-25T00:00:00+11:00')
+const promotionEndsAt = Date.parse('2027-03-01T00:00:00+11:00')
 
 function RichText({ content }: { content: string }) {
   return <span dangerouslySetInnerHTML={{ __html: content }} />
@@ -65,10 +70,12 @@ function ServiceCard({
   service,
   position,
   logistics = false,
+  promotionVisible = false,
 }: {
   service: Service
   position: number
   logistics?: boolean
+  promotionVisible?: boolean
 }) {
   const cardRef = useRef<HTMLElement>(null)
   const { description = [] } = service.details
@@ -83,6 +90,11 @@ function ServiceCard({
     service.closingNote?.description ||
     service.closingNote?.content,
   )
+  const cost = logistics
+    ? 'Travel fees vary by distance'
+    : promotionVisible && service.promotionalCost
+      ? service.promotionalCost
+      : service.cost
 
   useEffect(() => {
     const card = cardRef.current
@@ -119,7 +131,9 @@ function ServiceCard({
             {service.title.slice(service.title.indexOf(' '))}
           </h3>
           <p className="service-subtitle">{service.subtitle}</p>
-          <p className="service-price"><RichText content={logistics ? 'Travel fees vary by distance' : service.cost} /></p>
+          <p className={`service-price${promotionVisible && service.promotionalCost ? ' service-price-promotional' : ''}`}>
+            <RichText content={cost} />
+          </p>
         </div>
       </div>
 
@@ -159,6 +173,23 @@ function ServiceCard({
 }
 
 function ServicesPage() {
+  const [promotionStatus, setPromotionStatus] = useState<PromotionStatus>('upcoming')
+
+  useEffect(() => {
+    const updatePromotionStatus = () => {
+      const now = Date.now()
+      setPromotionStatus(
+        now < promotionStartsAt ? 'upcoming' : now < promotionEndsAt ? 'active' : 'ended',
+      )
+    }
+
+    updatePromotionStatus()
+    const intervalId = window.setInterval(updatePromotionStatus, 60_000)
+    return () => window.clearInterval(intervalId)
+  }, [])
+
+  const promotionVisible = promotionStatus !== 'ended'
+  const promotionActive = promotionStatus === 'active'
   const visibleServices = services.filter((service) => service.display)
   const programServices = visibleServices.filter((service) => service.category !== 'logistics')
   const logisticsService = visibleServices.find((service) => service.category === 'logistics')
@@ -175,22 +206,48 @@ function ServicesPage() {
           <br />
           Based in Werribee, I offer private, in-home training tailored to your family and dog across surrounding areas. Travel fees depend on distance from Werribee. 🐾
         </p>
-        <br />
-        <p>
-          <small>
-            A little note on pricing
-
-            Play to Z is just getting started, so all services are currently offered at introductory rates.
-            These rates are available for a limited time while I grow the business and continue building my experience working with local families and their dogs.
-          </small>
-        </p>
       </div>
+
+      {promotionStatus !== 'ended' && (
+        <aside className="seasonal-offer" aria-labelledby="seasonal-offer-title">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-dot" /> CHRISTMAS–FEBRUARY OFFER</p>
+            <h2 id="seasonal-offer-title">
+              {promotionActive ? 'Promotional prices are now available' : 'Promotional prices start 25 December 2026'}
+            </h2>
+            <p>
+              Selected services are discounted from 25 December 2026 through 28 February 2027.
+              Usual prices resume 1 March 2027.
+            </p>
+          </div>
+          <Link className="button button-primary" to="/contact">Ask about the offer <span aria-hidden="true">↗</span></Link>
+        </aside>
+      )}
+
+      <section className="service-section meet-greet-section" aria-labelledby="meet-greet-title">
+        <div className="meet-greet-card">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-dot" /> NEW · AVAILABLE YEAR-ROUND</p>
+            <h2 id="meet-greet-title">Free meet-and-greet</h2>
+            <p>
+              Meet your trainer and talk about your goals in a conversation-only visit—no training is included.
+              This is a permanent service and is not required to access promotional prices.
+            </p>
+          </div>
+          <Link className="button button-primary" to="/contact">Ask about a meet-and-greet <span aria-hidden="true">↗</span></Link>
+        </div>
+      </section>
 
       <section className="service-section" aria-labelledby="programs-title">
         <h2 id="programs-title">Find the right support</h2>
         <div className="services-list">
           {programServices.map((service, index) => (
-            <ServiceCard key={service.id} service={service} position={index + 1} />
+            <ServiceCard
+              key={service.id}
+              service={service}
+              position={index + 1}
+              promotionVisible={promotionVisible}
+            />
           ))}
         </div>
       </section>
