@@ -71,7 +71,7 @@ it('updates the page title, description, canonical URL, and robots directive for
   render(<App />)
 
   expect(await screen.findByRole('heading', { name: /We're helping you raise a/ })).toBeTruthy()
-  expect(document.title).toBe('Mobile Dog Training | Play to Z')
+  expect(document.title).toBe('Mobile Dog Training | Play to Z Dog Training')
   expect(document.querySelector<HTMLMetaElement>('meta[name="description"]')?.content).toContain('Werribee')
   expect(document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href).toBe(
     'https://playtozdogtraining.com.au/services',
@@ -238,6 +238,43 @@ it.each([
   fireEvent.click(link)
 
   expect(gtag).toHaveBeenCalledWith('event', 'contact_method_click', { method })
+})
+
+it('shows the contact form and makes phone optional unless phone contact is selected', () => {
+  window.history.pushState(null, '', '/contact')
+  render(<App />)
+
+  expect(document.querySelector('.contact-note .contact-details')).toBeTruthy()
+  expect(document.querySelector('.contact-form-column .contact-details')).toBeNull()
+  expect(document.querySelector('.contact-symbol')).toBeNull()
+  expect(Array.from(document.querySelectorAll<HTMLAnchorElement>('.contact-quick-links a'), (link) => link.getAttribute('href'))).toEqual([
+    'tel:+61401363375',
+    'mailto:kelsey@playtozdogtraining.com.au',
+    'https://www.instagram.com/play.to.z.dogtraining/',
+    'https://www.facebook.com/profile.php?id=61594495531864',
+  ])
+  expect(screen.getByRole('textbox', { name: 'Name' })).toBeTruthy()
+  expect(screen.getByRole('textbox', { name: 'Email' })).toBeTruthy()
+  expect(screen.getByRole('textbox', { name: 'Suburb' })).toBeTruthy()
+
+  const phoneInput = screen.getByRole('textbox', { name: /Phone number/ })
+  expect(phoneInput.hasAttribute('required')).toBe(false)
+  fireEvent.click(screen.getByRole('radio', { name: 'Phone' }))
+  expect(phoneInput.hasAttribute('required')).toBe(true)
+
+  expect(screen.getByRole('textbox', { name: /Tell me about your dog/ })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Puppy Preparation' })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Puppy Training' })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Basic Obedience' })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Manners For Every Day Life' })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Scent Work' })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Navigating Adolescent Chaos' })).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('radio', { name: 'Other' }))
+  expect(screen.getByRole('textbox', { name: "Tell me what you'd like help with" }).hasAttribute('required')).toBe(true)
+  expect(screen.getByRole('textbox', { name: /Tell me a little more about what you're looking for/ })).toBeTruthy()
+  expect(screen.getByRole('radio', { name: 'Email' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Send enquiry' })).toBeTruthy()
 })
 
 it('uses the logo as the footer home link without changing footer navigation', () => {
