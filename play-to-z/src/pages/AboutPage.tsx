@@ -1,8 +1,112 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import KelsHawkOnDuty from '../assets/KelsHawkOnDuty-about.jpg'
 import KelsBanjoField from '../assets/KelsBanjoField.jpg'
 import KelsKoala from '../assets/KelsKoala.jpg'
 import KelsGrad from '../assets/KelsGrad.jpg'
+import JetAdult from '../assets/in-loving-memory/Jet-Adult.webp'
+import JetCouch from '../assets/in-loving-memory/Jet-Couch.webp'
+import JetYoung from '../assets/in-loving-memory/Jet-Young.webp'
+import NinaAdult from '../assets/in-loving-memory/Nina-Adult.webp'
+import NinaPuppy from '../assets/in-loving-memory/Nina-Puppy.webp'
+import RiffCamping from '../assets/in-loving-memory/Riff-Camping.jpg'
+import RiffHome from '../assets/in-loving-memory/Riff-Home.webp'
+import RockieAdult from '../assets/in-loving-memory/Rockie-Adult.jpg'
+import RockiePuppy from '../assets/in-loving-memory/Rockie-Puppy.jpg'
+
+const memorialDogs = [
+  {
+    name: 'Jet',
+    photos: [
+      { src: JetAdult, alt: 'Jet resting among wildflowers' },
+      { src: JetCouch, alt: 'Jet curled up on the couch' },
+      { src: JetYoung, alt: 'Jet as a young dog' },
+    ],
+  },
+  {
+    name: 'Nina',
+    photos: [
+      { src: NinaAdult, alt: 'Nina being held at home' },
+      { src: NinaPuppy, alt: 'Nina as a puppy resting on a cushion' },
+    ],
+  },
+  {
+    name: 'Riff',
+    photos: [
+      { src: RiffCamping, alt: 'Riff relaxing at a campsite' },
+      { src: RiffHome, alt: 'Riff at home' },
+    ],
+  },
+  {
+    name: 'Rockie',
+    photos: [
+      { src: RockieAdult, alt: 'Rockie sitting outside' },
+      { src: RockiePuppy, alt: 'Rockie as a puppy on the deck' },
+    ],
+  },
+]
+
+function InLovingMemory() {
+  const [activeDogIndex, setActiveDogIndex] = useState(0)
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0)
+  const activeDog = memorialDogs[activeDogIndex]
+  const activePhoto = activeDog.photos[activePhotoIndex]
+
+  const changeDog = (direction: -1 | 1) => {
+    setActiveDogIndex((currentIndex) =>
+      (currentIndex + direction + memorialDogs.length) % memorialDogs.length,
+    )
+    setActivePhotoIndex(0)
+  }
+
+  return (
+    <section className="memory-section" aria-labelledby="memory-title">
+      <div className="memory-heading">
+        <p className="eyebrow"><span className="eyebrow-dot" /> ALWAYS PART OF THE STORY</p>
+        <h2 id="memory-title">In loving memory</h2>
+        <p>Remembering the much-loved companions who shared our lives.</p>
+      </div>
+      <div className="memory-carousel" role="group" aria-label="In loving memory" aria-roledescription="carousel">
+        <div
+          className="memory-slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${activeDogIndex + 1} of ${memorialDogs.length}: ${activeDog.name}`}
+        >
+          <img className="memory-photo" src={activePhoto.src} alt={activePhoto.alt} />
+          <div className="memory-slide-content">
+            <h3>{activeDog.name}</h3>
+            <div className="memory-thumbnails" role="group" aria-label={`${activeDog.name} photos`}>
+              {activeDog.photos.map((photo, index) => (
+                <button
+                  aria-label={`Show ${activeDog.name} photo ${index + 1}`}
+                  aria-pressed={activePhotoIndex === index}
+                  className="memory-thumbnail"
+                  key={photo.src}
+                  onClick={() => setActivePhotoIndex(index)}
+                  type="button"
+                >
+                  <img src={photo.src} alt="" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="memory-controls">
+          <button className="memory-control" onClick={() => changeDog(-1)} type="button">
+            <span aria-hidden="true">←</span> Previous dog
+          </button>
+          <p aria-atomic="true" aria-live="polite" className="memory-position">
+            {activeDog.name} · {activeDogIndex + 1} of {memorialDogs.length}
+          </p>
+          <button className="memory-control" onClick={() => changeDog(1)} type="button">
+            Next dog <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function AboutPage() {
   return (
@@ -141,6 +245,7 @@ function AboutPage() {
         <span>Progress at your pace</span>
         <span>More good days together</span>
       </div>
+      <InLovingMemory />
     </section>
   )
 }

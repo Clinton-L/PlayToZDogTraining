@@ -397,3 +397,25 @@ it('uses the on-duty photo in the first About story and preserves the other stor
   expect(stories.slice(1).every((story) => story.querySelector('.about-photo')?.getAttribute('aria-hidden') === 'true')).toBe(true)
   expect(stories[0].querySelectorAll('.story-copy ul li')).toHaveLength(3)
 })
+
+it('shows the memorial carousel and lets visitors browse dogs and their photos', () => {
+  window.history.pushState(null, '', '/about')
+  render(<App />)
+
+  expect(screen.getByRole('heading', { name: 'In loving memory' })).toBeTruthy()
+  expect(screen.getByRole('heading', { name: 'Jet', level: 3 })).toBeTruthy()
+  expect(screen.getAllByRole('button', { name: /Show Jet photo/ })).toHaveLength(3)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Show Jet photo 2' }))
+  expect(screen.getByRole('img', { name: 'Jet curled up on the couch' }).getAttribute('src')).toContain(
+    'Jet-Couch',
+  )
+
+  fireEvent.click(screen.getByRole('button', { name: 'Next dog' }))
+  expect(screen.getByRole('heading', { name: 'Nina', level: 3 })).toBeTruthy()
+  expect(screen.getAllByRole('button', { name: /Show Nina photo/ })).toHaveLength(2)
+
+  fireEvent.click(screen.getByRole('button', { name: 'Previous dog' }))
+  expect(screen.getByRole('heading', { name: 'Jet', level: 3 })).toBeTruthy()
+  expect(screen.getByRole('img', { name: 'Jet resting among wildflowers' })).toBeTruthy()
+})
