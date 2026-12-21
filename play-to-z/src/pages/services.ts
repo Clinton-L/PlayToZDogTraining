@@ -46,8 +46,8 @@ export const services = [
     imageUrl: puppyServicesImage,
     imageAlt: 'Hawk, Kelpie cross playing on his bed with a toy in his mouth, looking up at the camera',
     imagePosition: '50% 50%',
-    cost: '$495 (1 x 90 minute consultation + 3 x 45 minute follow up sessions)',
-    promotionalCost: '<span class="service-price-promo-line"><del>$495</del><strong>$400</strong><span class="service-price-saving">Save $95</span></span><span class="service-price-note">Promo price 25 Dec 2026–28 Feb 2027 · same 90-minute consultation + 3 × 45-minute follow-ups</span>',
+    cost: '$395 (1 x 90 minute consultation + 3 x 45 minute follow up sessions)',
+    promotionalCost: '<span class="service-price-promo-line"><del>$395</del><strong>$330</strong><span class="service-price-saving">Save $65</span></span><span class="service-price-note">Promo price 25 Dec 2026–28 Feb 2027 · same 90-minute consultation + 3 × 45-minute follow-ups</span>',
     details: {
       description: ['Bringing home a puppy is exciting, overwhelming and full of new experiences. Adding four feet to the family, along with all the cuddles come challenges, adventures and plenty of little wins.', '<b>BEGIN</b> is designed for puppies aged 8–16 weeks, helping you understand your puppy, build confidence and lay the foundations for the life you want to share together.'],
       what: {
@@ -155,7 +155,7 @@ export const services = [
     imagePosition: '50% 70%',
     cost: '$225 (3 x 60 minute sessions) | $350 (5 x 60 minute sessions)',
     details: {
-      description: ['From following a scent trail to running alongside you or tackling agility obstacles, advanced skills can turn everyday outings into purposeful, rewarding teamwork. THRIVE is about teaching your dog targeted skills, deepening their focus and helping you develop the confidence to guide them through bigger challenges. We\'ll work at your dog\'s pace, focusing on what matters most to you and your life together.'],
+      description: ['From scent searching to running alongside you or fun tricks, advanced skills can turn everyday outings into purposeful, rewarding teamwork. THRIVE is about teaching your dog targeted skills, deepening their focus and helping you develop the confidence to guide them through bigger challenges. We\'ll work at your dog\'s pace, focusing on what matters most to you and your life together.'],
       what: {
         title: 'What we\'ll work on',
         content: 'Every dog and family is different, so we\'ll tailor our sessions to your goals.'
@@ -163,9 +163,9 @@ export const services = [
       how: {
         title: 'This might include:',
         list: [
-          '<b>Scent work</b> — tracking and following scents, building focus and confidence.',
+          '<b>Scent work</b> — searching and finding scents, building focus and confidence.',
           '<b>Running</b> — building endurance, focus and engagement while running alongside you.',
-          '<b>Agility</b> — learning to navigate obstacles, enriching the training experience.',
+          '<b>Tricks</b> — learning fun tricks, enriching the training experience.',
           '<b>Everyday safety skills</b>— practising useful skills to help navigate the world together',
         ]
       }
