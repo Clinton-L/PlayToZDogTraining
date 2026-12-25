@@ -5,8 +5,8 @@ import { trackAnalyticsEvent } from '../analytics'
 
 type PromotionStatus = 'upcoming' | 'active' | 'ended'
 
-const promotionStartsAt = Date.parse('2026-12-25T00:00:00+11:00')
-const promotionEndsAt = Date.parse('2027-03-01T00:00:00+11:00')
+const promotionStartsAt = Date.parse('2026-12-26T00:00:00+11:00')
+const promotionEndsAt = Date.parse('2027-01-12T00:00:00+11:00')
 
 function RichText({ content }: { content: string }) {
   return <span dangerouslySetInnerHTML={{ __html: content }} />
@@ -211,13 +211,13 @@ function ServicesPage() {
       {promotionStatus !== 'ended' && (
         <aside className="seasonal-offer" aria-labelledby="seasonal-offer-title">
           <div>
-            <p className="eyebrow"><span className="eyebrow-dot" /> CHRISTMAS–FEBRUARY OFFER</p>
+            <p className="eyebrow"><span className="eyebrow-dot" /> BOXING DAY SALE</p>
             <h2 id="seasonal-offer-title">
-              {promotionActive ? 'Promotional prices are now available' : 'Promotional prices start 25 December 2026'}
+              {promotionActive ? 'Promotional prices are now available' : 'Promotional prices start 26 December 2026'}
             </h2>
             <p>
-              Selected services are discounted from 25 December 2026 through 28 February 2027.
-              Usual prices resume 1 March 2027.
+              Selected services are discounted from 26 December 2026 through 11 January 2027.
+              Usual prices resume 12 January 2027.
             </p>
           </div>
           <Link className="button button-primary" to="/contact">Ask about the offer <span aria-hidden="true">↗</span></Link>
