@@ -437,6 +437,124 @@ h2 em {
   line-height: 1.7;
 }
 
+.offerings {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.offering {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 21px 19px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--orange);
+  background: var(--white);
+}
+
+.offering-number {
+  color: var(--coral);
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+.offering h3 {
+  margin: 15px 0 9px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.offering p {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.offering a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration-color: var(--coral);
+  text-underline-offset: 4px;
+}
+
+.offering a:hover {
+  color: var(--coral);
+}
+
+.testimonial-section {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 30px;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  width: min(860px, 100%);
+  gap: 24px;
+  margin: 0 auto;
+}
+
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  padding: 27px 28px 22px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--orange);
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(17, 26, 51, 0.05);
+}
+
+.testimonial blockquote {
+  position: relative;
+  margin: 0;
+  padding: 31px 0 24px;
+  color: var(--ink);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  line-height: 1.75;
+}
+
+.testimonial blockquote::before {
+  position: absolute;
+  top: -4px;
+  left: -2px;
+  color: var(--orange);
+  content: '“';
+  font-size: 56px;
+  line-height: 1;
+}
+
+.testimonial blockquote p {
+  margin: 0;
+}
+
+.testimonial-reference {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.testimonial-reference cite {
+  font-style: normal;
+}
+
 .closing-band {
   background: var(--background-primary);
   color: var(--white);
@@ -1967,6 +2085,10 @@ summary:focus-visible {
     font-size: 14px;
   }
 
+  .offerings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .intro-section {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -2006,6 +2128,14 @@ summary:focus-visible {
 
   .principle p {
     grid-column: 2;
+  }
+
+  .offerings {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial {
+    padding: 23px 22px 19px;
   }
 
   .closing-content {

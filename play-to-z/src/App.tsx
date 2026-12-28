@@ -36,24 +36,17 @@ function DevelopmentBlogRoute() {
   )
 }
 
-function SiteHeader({ items }: { items: typeof navigation }) {
+function SiteHeader({ items }: Readonly<{ items: typeof navigation }>) {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className={`site-header${isHome ? ' site-header-home' : ''}`}>
-      {isHome && (
-        <Link className="home-banner" to="/" aria-label="Play To Z Dog Training home">
-          <img src={bannerImage} alt="Play To Z Dog Training. Helping dogs and their people learn through play." />
+      <div className="site-header-row" role="navigation" aria-label="Site navigation">
+        <Link className="brand" to="/" aria-label="PlayToZ Dog Training home">
+          <img src={fullLogo} alt="" />
         </Link>
-      )}
-      <div className="site-header-row">
-        {!isHome && (
-          <Link className="brand" to="/" aria-label="PlayToZ Dog Training home">
-            <img src={fullLogo} alt="" />
-          </Link>
-        )}
         <nav id="main-navigation" className={`main-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           {items.map((item) => (
             <NavLink
@@ -70,7 +63,7 @@ function SiteHeader({ items }: { items: typeof navigation }) {
           ))}
         </nav>
         <Link className="header-cta" to="/contact">
-          Get in touch <img src={pawFavicon} alt="" />
+          Talk to your Trainer<img src={pawFavicon} alt="" />
         </Link>
         <button
           className="menu-toggle"
@@ -84,6 +77,11 @@ function SiteHeader({ items }: { items: typeof navigation }) {
           <img src={pawFavicon} alt="" />
         </button>
       </div>
+      {isHome && (
+          <Link className="home-banner" to="/" aria-label="Play To Z Dog Training home">
+            <img src={bannerImage} alt="Play To Z Dog Training. Helping dogs and their people learn through play." />
+          </Link>
+        )}
     </header>
   )
 }
