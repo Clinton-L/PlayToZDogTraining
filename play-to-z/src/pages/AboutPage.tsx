@@ -115,8 +115,9 @@ function AboutPage() {
         <p className="eyebrow"><span className="eyebrow-dot" /> ABOUT PLAYTOZ</p>
         <h1 id="about-title">A little more about <em>the person behind the leash.</em></h1>
         <p className="page-lede">
-          PlayToZ is built around a simple belief: understanding each other
-          changes the way everyday life feels.
+          Understanding your dog changes the way everyday life feels
+          <br /> 
+          Because better training starts with understanding the dog in front of you.
         </p>
       </div>
       <div className="about-story about-story-feature">
@@ -128,43 +129,19 @@ function AboutPage() {
         <div className="story-copy">
           <p className="eyebrow">HI I'M THE PERSON BEHIND PLAY TO Z.</p>
           <h2><em>Meet</em> the human behind the treats.</h2>
+          <p><b>Hi, I'm Kelsey.</b></p>
           <p>
-            I've loved dogs for as long as I can remember. Growing up with dogs of all shapes, sizes and levels of good manners taught me early on that living with dogs is rarely as straightforward as puppy school might have us believe!
+            I’ve loved animals for as long as I can remember. My curiosity led me to become a zoologist, where I developed a deeper understanding of how animals behave, learn, and interact with their environment.
           </p>
           <p>
-            My fascination with animals eventually led me to zoology, where I developed a deeper understanding of how animals behave, learn and interact with their environment.
             That passion took me into conservation, where I now work with scent detection dogs helping protect the species and places that matter.
+            Working alongside these incredible dogs opened my eyes to just how much goes on beneath the surface of what we see. It deepened my understanding about what motivates dogs, how their natural instincts shape their behaviour, and how we can use that understanding to help them thrive.
           </p>
           <p>
-            Working alongside these incredible dogs opened my eyes to just how much goes on beneath the surface of what we see.
-            It deepened my curiosity about what motivates dogs, how their natural instincts shape their behaviour, and how we can use that understanding to help them thrive.
+            Living with a dog who experienced significant behavioural challenges also taught me how overwhelming it can feel when everyday life becomes difficult and you're not sure what to try next. It showed me how much families need practical support, understanding and guidance without judgement.
+            <br />
+            That's why I created Play to Z: to help families across Werribee and Melbourne's western suburbs better understand their dogs, build confidence and find ways forward that work for their lives.
           </p>
-          <p>
-            But my journey into dog training is personal, too.
-          </p>
-          <p>
-            Living with a dog who struggled with significant behavioural challenges taught me just how complicated life with a dog can become.
-          </p>
-          <p>
-            It changed the way I think about behaviour, the importance of understanding the individual dog in front of us, and how much families need support that is practical, compassionate and free from judgement.
-            That's a big part of why I created Play to Z.
-          </p>
-          <p>
-            I want to help families build the skills and confidence to navigate life with their dogs — from those early puppy days through to the teenage chaos and all the everyday adventures in between.
-          </p>
-          <p>
-            That means understanding not just how dogs learn, but who they are as dogs: their natural instincts, individual needs and what makes them tick. By tapping into those instincts and working with them rather than against them, we can channel natural behaviours, build practical skills and create a life together that works for everyone.
-          </p>
-          <p>My approach is simple:</p>
-          <ul>
-            <li>Training should make life better for both ends of the lead.</li>
-            <li>We'll focus on practical skills that fit your family, celebrate the little wins and keep things clear, kind and achievable.</li>
-            <li>No expectation of perfection, no silly questions and no judgement when things get messy.</li>
-          </ul>
-          <p>
-            Because the goal isn't just a dog who knows what to do. It's a dog you understand, a relationship you trust, and a life together that you genuinely enjoy.
-          </p>
-          <p><b>That's what Play to Z is all about.</b></p>
           <p>
             <Link className="button button-primary" to="/contact">
               Come say hello <span aria-hidden="true">↗</span>
@@ -198,8 +175,8 @@ function AboutPage() {
           alt="Kelsey graduating with her Master of Environment and Conservation (science communications) degree"
         />
         <div className="story-copy">
-          <p className="eyebrow">A LITTLE MORE ABOUT MY BACKGROUND.</p>
-          <h2><em>Know</em> a little more about my background.</h2>
+          <p className="eyebrow">MY BACKGROUND.</p>
+          <h2><em>Know</em> more about my background.</h2>
           <p>
             My background is in zoology and conservation, where understanding animal behaviour and the way animals interact with their environment is a big part of what I do.
           </p>
@@ -208,6 +185,8 @@ function AboutPage() {
             <li>Bachelor of Science (Zoology)</li>
             <li>Master of Environment and Conservation (science communications)</li>
             <li>Certificate IV in Animal Behaviour and Training (currently enrolled)</li>
+            <li>Austin's Education Dog Training and Behaviour <a href="https://www.austinsdogtrainingeducation.com.au/" target="_blank" rel="noopener noreferrer">Course</a></li>
+            <li>Conservation Detection Dog Handler</li>
           </ul>
           <p><b>Professional Experience</b></p>
           <ul>
@@ -215,12 +194,12 @@ function AboutPage() {
             <li>Training operational scent detection dogs</li>
             <li>Training and supporting operational scent detection dog handlers</li>
           </ul>
-          <p><b>Dog training education</b></p>
-          <ul>
-            <li>Austin's Education Dog Training and Behaviour Course — theory and practical components undertaken</li>
-            <li>Conservation Detection Dog Handler Course</li>
-            <li>Additional short courses in dog training and behaviour</li>
-          </ul>
+          <h3>Always Learning</h3>
+          <p>
+            Our understanding of animal behaviour continues to evolve as new research emerges. I'm committed to staying up to date with the latest evidence and research, continually building my knowledge to ensure my approach reflects current understanding of how dogs learn and behave.
+            <br />
+            I'm currently completing a Certificate IV in Animal Behaviour and Training as part of that commitment to ongoing professional development.
+          </p>
         </div>
       </div>
       <div className="about-story about-story-reversed about-story-koala">
@@ -233,10 +212,7 @@ function AboutPage() {
           <p className="eyebrow">READY TO MAKE LIFE WITH YOUR DOG A LITTLE EASIER.</p>
           <h2><em>Connect</em> and lets chat!</h2>
           <p>
-            The key is understanding what makes them tick, tapping into their natural instincts and building skills that work in everyday life.
-            No one-size-fits-all approach.
-            No expectation of perfection.
-            Just practical, kind training that helps you and your dog thrive together.
+            Based in Werribee, I'm here to help you and your dog build a happier life together.
           </p>
         </div>
       </div>

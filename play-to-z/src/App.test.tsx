@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import App from './App'
+import testimonials from './assets/Testimonials.json'
 import { services } from './pages/services'
 import indexHtml from '../index.html?raw'
 
@@ -53,7 +54,10 @@ it('includes truthful ProfessionalService structured data without a street addre
   expect(schema.email).toBe('kelsey@playtozdogtraining.com.au')
   expect(schema.areaServed.name).toBe('Werribee, Victoria, Australia')
   expect(schema.sameAs).toHaveLength(2)
-  expect(schema.hasOfferCatalog.itemListElement).toHaveLength(4)
+  expect(schema.hasOfferCatalog.itemListElement).toHaveLength(5)
+  expect(schema.hasOfferCatalog.itemListElement.map((offer: { itemOffered: { name: string } }) =>
+    offer.itemOffered.name,
+  )).toContain('Advanced and targeted skills')
   expect(schema.address).toBeUndefined()
   expect(schema.openingHours).toBeUndefined()
 })
@@ -99,6 +103,28 @@ it('marks unknown routes as not indexable', async () => {
   expect(await screen.findByRole('heading', { name: /That page wandered/ })).toBeTruthy()
   expect(document.querySelector<HTMLMetaElement>('meta[name="robots"]')?.content).toBe('noindex,follow')
   expect(document.querySelector('link[rel="canonical"]')).toBeNull()
+})
+
+it('renders every testimonial from the source data in the page', () => {
+  window.history.pushState(null, '', '/')
+  const { container } = render(<App />)
+
+  expect(container.querySelectorAll('.testimonial')).toHaveLength(testimonials.length)
+  for (const testimonial of testimonials) {
+    expect(screen.getByText(testimonial.Quote)).toBeTruthy()
+    expect(screen.getByText(testimonial.Author)).toBeTruthy()
+  }
+})
+
+it('links each homepage service offering to the services page', () => {
+  window.history.pushState(null, '', '/')
+  render(<App />)
+
+  expect(screen.getByRole('heading', { name: 'What we offer' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Explore Begin — Puppy Foundations' }).getAttribute('href')).toBe('/services')
+  expect(screen.getByRole('link', { name: 'Explore Learn — Initial Consultation' }).getAttribute('href')).toBe('/services')
+  expect(screen.getByRole('link', { name: 'Explore Grow — Life Manners' }).getAttribute('href')).toBe('/services')
+  expect(screen.getByRole('link', { name: 'Explore Thrive — Advanced and Targeted Skills' }).getAttribute('href')).toBe('/services')
 })
 
 it('shows service pricing and the in-home travel fees', () => {
@@ -397,7 +423,13 @@ it('uses the on-duty photo in the first About story and preserves the other stor
   expect(firstImage?.getAttribute('src')).toContain('KelsHawkOnDuty-about')
   expect(firstImage?.getAttribute('alt')).toBe('Kelsey with Hawk, a scent-detection dog in training')
   expect(stories.slice(1).every((story) => story.querySelector('.about-photo')?.getAttribute('aria-hidden') === 'true')).toBe(true)
-  expect(stories[0].querySelectorAll('.story-copy ul li')).toHaveLength(3)
+  const firstStoryCopy = stories[0].querySelector('.story-copy')
+  expect(firstStoryCopy?.textContent).toContain('Hi, I\'m Kelsey.')
+  expect(firstStoryCopy?.querySelectorAll(':scope > p')).toHaveLength(6)
+  expect(firstStoryCopy?.querySelector('p p')).toBeNull()
+  const graduationCopy = stories[2].querySelector('.story-copy')
+  expect(graduationCopy?.querySelector('h3')?.textContent).toBe('Always Learning')
+  expect(graduationCopy?.querySelector('p h3, p p')).toBeNull()
 })
 
 it('shows the memorial carousel and lets visitors browse dogs and their photos', () => {
